@@ -2,7 +2,9 @@
 
 Implementaciones de la [Fase 1 — Algoritmos Puros](https://yorche3.github.io/programming_languages/ROADMAP/#fase-1--algoritmos-puros--algorithms-pure-) en **ReScript**: ordenamientos elementales, estructuras de datos propias, ordenamientos óptimos y distribuidos, y búsqueda.
 
-Los módulos de esta fase trabajan sobre **arrays mutables**, que se ordenan *in-place* y se devuelven, y no necesitan ningún tipo opcional: `array<int>` no admite `null`, así que el caso nulo no es representable.
+Los módulos de esta fase trabajan con **arrays mutables** y con estructuras propias. Los ordenamientos declaran en su README si mutan la entrada o devuelven una secuencia nueva: `efficient_sort` ordena *in-place* con `quickSort`/`heapSort` y devuelve una secuencia nueva con `mergeSort`/`redBlackTreeSort`. Cuando el contrato exige distinguir la ausencia, se modela con `option<array<int>>` (`None`), porque `array<int>` no admite `null`; `None` distingue la entrada ausente de una secuencia vacía presente.
+
+The modules in this phase work with **mutable arrays** and their own structures. Sorting modules state in their README whether they mutate the input or return a new sequence: `efficient_sort` sorts *in place* with `quickSort`/`heapSort` and returns a new sequence with `mergeSort`/`redBlackTreeSort`. Where the contract requires distinguishing absence, it is modelled with `option<array<int>>` (`None`), because `array<int>` does not admit `null`; `None` distinguishes absent input from a present empty sequence.
 
 ---
 
@@ -13,6 +15,7 @@ Los módulos de esta fase trabajan sobre **arrays mutables**, que se ordenan *in
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `npm test` (rescript + Jest) | 21 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `npm test` (rescript + Jest) | 15 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `npm test` (rescript + Jest) | 24 | ✅ |
+| [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `npm test` (rescript + Jest) | 141 | ✅ |
 
 ---
 
@@ -45,13 +48,24 @@ algorithms/
     ├── package.json                 # npm test = rescript && jest
     ├── .gitignore
     └── README.md
-└── data_structures_advanced/        # 07_Data_Structures_Advanced
+├── data_structures_advanced/        # 07_Data_Structures_Advanced
     ├── src/
     │   ├── TreeNode.res             # Nodo inmutable del árbol binario
     │   ├── BinaryTree.res           # Árbol binario de búsqueda inmutable
     │   └── Graph.res                # Grafo dirigido inmutable
     ├── test/
     │   └── data_structures_advanced_tests.res # 24 pruebas unitarias
+    ├── rescript.json                # Configuración ReScript ESM
+    ├── jest.config.js               # Configuración Jest
+    ├── babel.config.js              # Configuración Babel
+    ├── package.json                 # npm test = rescript && jest
+    ├── .gitignore
+    └── README.md
+└── efficient_sort/                  # 08_Efficient_Sort
+    ├── src/
+    │   └── efficient_sort.res       # 4 ordenamientos + superficie de prueba del heap y del árbol
+    ├── test/
+    │   └── efficient_sort_tests.res # 141 pruebas unitarias (4 ordenamientos, heap y árbol)
     ├── rescript.json                # Configuración ReScript ESM
     ├── jest.config.js               # Configuración Jest
     ├── babel.config.js              # Configuración Babel
@@ -100,6 +114,11 @@ npm test
 
 # Data Structures Advanced Tests
 cd data_structures_advanced
+npm install
+npm test
+
+# Efficient Sort Tests
+cd efficient_sort
 npm install
 npm test
 ```
